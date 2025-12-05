@@ -29,3 +29,11 @@ def profile(request):
     else:
         form = ProfileUpdateForm(instance=request.user)
     return render(request, 'accounts/profile.html', {'form': form})
+
+
+def demo(request):
+    return render(request, 'accounts/demo.html')
+
+
+def test(request):
+    return render(request, 'accounts/test.html')
