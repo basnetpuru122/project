@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}A.P. Enterprises{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="brand"><a href="/">A.P. Enterprises</a></h1>
+            <nav>
+                <a href="/about/">About</a>
+                <a href="/import-export/">Import/Export</a>
+                <a href="/supplies-services/">Supplies & Services</a>
+                <a href="/store/">Online Store</a>
+                <a href="/team/">Team</a>
+                <a href="/contact/">Contact</a>
+                {% if user.is_authenticated %}
+                    <a href="/accounts/profile/">Profile</a>
+                    <a href="/accounts/logout/">Logout</a>
+                {% else %}
+                    <a href="/accounts/login/">Login</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="container">&copy; {{ now|date:'Y' }} A.P. Enterprises</div>
+    </footer>
+</body>
+</html>

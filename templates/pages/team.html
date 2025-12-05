@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Team{% endblock %}
+{% block content %}
+<h2>Our Team</h2>
+<div class="grid">
+    {% for m in members %}
+    <div class="card">
+        {% if m.profile_photo %}<img src="{{ m.profile_photo.url }}" alt="{{ m.name }}" style="width:100px;height:100px;object-fit:cover">{% endif %}
+        <h3>{{ m.name }}</h3>
+        <p>{{ m.position }}</p>
+        <p>Email: {{ m.email }}</p>
+        {% if m.phone %}<p>Phone: {{ m.phone }}</p>{% endif %}
+    </div>
+    {% empty %}
+    <p>No team members yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

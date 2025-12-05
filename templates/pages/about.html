@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}About Us{% endblock %}
+{% block content %}
+<h2>About Us</h2>
+<p>{{ profile.about|default:"Content coming soon." }}</p>
+<h3>Mission</h3>
+<p>{{ profile.mission|default:"Content coming soon." }}</p>
+<h3>Vision</h3>
+<p>{{ profile.vision|default:"Content coming soon." }}</p>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<h2>{{ product.name }}</h2>
+<p>{{ product.description }}</p>
+<p>Price: ${{ product.price }}</p>
+<h3>SKUs</h3>
+<ul>
+    {% for s in product.skus.all %}
+    <li>{{ s.sku_code }} - Stock: {{ s.stock }} - Price: ${{ s.price_override|default:product.price }}
+        <a href="{% url 'add_to_cart' s.id %}">Add to cart</a>
+    </li>
+    {% empty %}
+    <li>No SKUs available.</li>
+    {% endfor %}
+</ul>
+<h3>Reviews</h3>
+<ul>
+    {% for r in product.reviews.all %}
+    <li>{{ r.user }} rated {{ r.rating }}/5 - {{ r.comment }}</li>
+    {% empty %}
+    <li>No reviews yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

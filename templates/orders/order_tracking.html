@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Order Tracking{% endblock %}
+{% block content %}
+<h2>Order #{{ order.id }}</h2>
+<p>Status: {{ order.status }}</p>
+<p>Tracking Code: {{ order.tracking_code|default:"Pending" }}</p>
+<p>Total: ${{ order.total_amount }}</p>
+<h3>Items</h3>
+<ul>
+    {% for i in order.items.all %}
+    <li>{{ i.sku.product.name }} x {{ i.quantity }} - ${{ i.total_price }}</li>
+    {% endfor %}
+</ul>
+<a href="/refunds/request/{{ order.id }}/">Request Refund</a>
+{% endblock %}

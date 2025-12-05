@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Refund History{% endblock %}
+{% block content %}
+<h2>Your Refunds</h2>
+<ul>
+    {% for r in refunds %}
+    <li>Order #{{ r.order.id }} - {{ r.status }} - ${{ r.amount }} - {{ r.created_at }}</li>
+    {% empty %}
+    <li>No refunds yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
